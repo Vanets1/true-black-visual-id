@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>True Black | Digital Museum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --dark-gray: #1A1A1A;
+            --accent-green: #00FF41;
+            --text-secondary: #808080;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            font-family: 'JetBrains Mono', monospace;
+            margin: 0;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* Scanline Effect */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            pointer-events: none;
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: -2px; }
+            100% { top: 100vh; }
+        }
+
+        /* Layout */
+        .container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        aside {
+            border-right: 0.5px solid var(--white);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            border-bottom: 2px solid var(--white);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: color 0.2s linear;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav-item:hover {
+            color: var(--accent-green);
+        }
+
+        .nav-item span {
+            color: var(--text-secondary);
+        }
+
+        /* Main Content */
+        main {
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .exhibit {
+            max-width: 800px;
+            width: 100%;
+            border: 0.5px solid var(--white);
+            padding: 3rem;
+            position: relative;
+            transition: background 0.3s linear;
+        }
+
+        .exhibit:hover {
+            background: #050505;
+        }
+
+        .meta-top {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: var(--black);
+            padding: 0 10px;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        .meta-bottom {
+            position: absolute;
+            bottom: -10px;
+            right: 20px;
+            background: var(--black);
+            padding: 0 10px;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        h1 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            font-size: 4rem;
+            text-transform: uppercase;
+            line-height: 0.9;
+            margin: 0 0 2rem 0;
+            letter-spacing: -2px;
+        }
+
+        .content {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .highlight {
+            color: var(--white);
+            border-bottom: 1px solid var(--accent-green);
+        }
+
+        /* Cursor Light Effect */
+        #cursor-light {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+    <div id="cursor-light"></div>
+    <div class="container">
+        <aside>
+            <div class="logo">TRUE BLACK</div>
+            <ul class="nav-list">
+                <li class="nav-item">CASE_001 <span>[SECURE]</span></li>
+                <li class="nav-item">CASE_002 <span>[ENCRYPTED]</span></li>
+                <li class="nav-item">CASE_003 <span>[REDACTED]</span></li>
+                <li class="nav-item">CASE_004 <span>[OPEN]</span></li>
+            </ul>
+        </aside>
+        <main>
+            <div class="exhibit">
+                <div class="meta-top">LOC: 34.0522 N, 118.2437 W | TIMESTAMP: 2026.05.25</div>
+                <h1>VOID<br>ARCHIVE</h1>
+                <div class="content">
+                    This is an <span class="highlight">investigative interface</span>. All data presented here has been scrubbed and categorized. 
+                    The <span class="highlight">True Black</span> identity ensures that no distractions exist between the observer and the evidence.
+                    <br><br>
+                    Explore the cases using the left index. Use the cursor to reveal hidden metadata in the void.
+                </div>
+                <div class="meta-bottom">CAT: SYSTEM_LOGS | PRIORITY: HIGH</div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const light = document.getElementById('cursor-light');
+        window.addEventListener('mousemove', (e) => {
+            light.style.left = e.clientX + 'px';
+            light.style.top = e.clientY + 'px';
+        });
+    </script>
+</body>
+</html>
